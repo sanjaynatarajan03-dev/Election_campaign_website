@@ -1,0 +1,301 @@
+.candidate-promise {
+  position: relative;
+  width: 100%;
+  min-height: 100svh;
+  min-height: 100dvh;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background: radial-gradient(
+    ellipse at 50% 45%,
+    rgba(22, 74, 133, 0.24) 0%,
+    var(--color-dark-blue) 48%,
+    var(--color-deep-navy) 100%
+  );
+  padding-top: max(env(safe-area-inset-top), 44px);
+  padding-bottom: max(env(safe-area-inset-bottom), 44px);
+  padding-left: max(env(safe-area-inset-left), 22px);
+  padding-right: max(env(safe-area-inset-right), 22px);
+  isolation: isolate;
+}
+
+/* Scene 01: Atmospheric Background */
+.promise-gold-source {
+  position: absolute;
+  top: 52%;
+  left: 50%;
+  width: 115vw;
+  height: 115vw;
+  max-width: 520px;
+  max-height: 520px;
+  transform: translate(-50%, -50%) scale(0.85);
+  background: radial-gradient(
+    circle,
+    rgba(216, 182, 106, 0.16) 0%,
+    rgba(22, 74, 133, 0.22) 38%,
+    rgba(6, 20, 38, 0) 72%
+  );
+  filter: blur(24px);
+  opacity: 0;
+  z-index: 0;
+  pointer-events: none;
+  will-change: transform, opacity;
+}
+
+.promise-light-rays {
+  position: absolute;
+  inset: -15% -10%;
+  z-index: 1;
+  pointer-events: none;
+  overflow: hidden;
+  opacity: 0;
+}
+
+.promise-ray {
+  position: absolute;
+  top: -15%;
+  width: 34%;
+  height: 135%;
+  background: linear-gradient(
+    180deg,
+    rgba(22, 74, 133, 0) 0%,
+    rgba(46, 118, 201, 0.12) 40%,
+    rgba(22, 74, 133, 0) 100%
+  );
+  filter: blur(22px);
+  will-change: transform, opacity;
+}
+
+.promise-ray--1 {
+  left: 10%;
+  transform: rotate(-16deg);
+}
+
+.promise-ray--2 {
+  right: 10%;
+  transform: rotate(15deg);
+}
+
+.promise-particles {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  opacity: 0;
+}
+
+.promise-particle {
+  position: absolute;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle,
+    rgba(255, 244, 214, 0.85) 0%,
+    rgba(216, 182, 106, 0.35) 55%,
+    transparent 100%
+  );
+  will-change: transform, opacity;
+}
+
+/* Main Stage */
+.promise-stage {
+  position: relative;
+  z-index: 5;
+  width: 100%;
+  max-width: 390px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: clamp(18px, 3.4vh, 28px);
+}
+
+.promise-eyebrow {
+  font-family: var(--font-sans);
+  font-weight: 600;
+  font-size: clamp(0.68rem, 2.8vw, 0.78rem);
+  letter-spacing: 0.22em;
+  padding-left: 0.22em;
+  text-transform: uppercase;
+  color: var(--color-gold);
+  opacity: 0;
+  will-change: transform, opacity;
+}
+
+/* Scene 02: MY PROMISE */
+.promise-heading-wrap {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  overflow: hidden;
+  padding: 4px 0;
+}
+
+.promise-heading {
+  position: relative;
+  display: inline-flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: clamp(1.65rem, 7.6vw, 2.2rem);
+  line-height: 1.15;
+  letter-spacing: 0.14em;
+  padding-left: 0.14em;
+  color: var(--color-white);
+  text-shadow: 0 4px 20px rgba(22, 74, 133, 0.55);
+}
+
+.promise-char {
+  display: inline-block;
+  opacity: 0;
+  will-change: transform, opacity;
+}
+
+.promise-char--space {
+  width: 0.38em;
+}
+
+.promise-heading-sweep {
+  position: absolute;
+  top: 0;
+  left: -35%;
+  width: 40%;
+  height: 100%;
+  background: linear-gradient(
+    105deg,
+    transparent 0%,
+    rgba(216, 182, 106, 0.42) 50%,
+    transparent 100%
+  );
+  transform: skewX(-20deg);
+  pointer-events: none;
+  opacity: 0;
+}
+
+.promise-gold-line {
+  width: clamp(150px, 52vw, 220px);
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    rgba(216, 182, 106, 0) 0%,
+    rgba(216, 182, 106, 0.85) 50%,
+    rgba(216, 182, 106, 0) 100%
+  );
+  transform: scaleX(0);
+  transform-origin: center;
+  will-change: transform, opacity;
+}
+
+/* Scene 03: First Tamil Sentence */
+.promise-line-one {
+  font-family: var(--font-tamil);
+  font-weight: 600;
+  font-size: clamp(1.12rem, 4.9vw, 1.38rem);
+  line-height: 1.65;
+  color: rgba(255, 255, 255, 0.94);
+  text-shadow: 0 0 14px rgba(255, 255, 255, 0.22);
+  width: 100%;
+}
+
+.promise-word-group {
+  display: inline-block;
+  margin: 0 0.22em;
+  opacity: 0;
+  will-change: transform, opacity, filter;
+}
+
+/* Scene 04: Second Tamil Sentence (Main Emotional Highlight) */
+.promise-highlight-wrap {
+  position: relative;
+  width: 100%;
+  padding: clamp(12px, 2.4vh, 18px) 6px;
+}
+
+.promise-beam {
+  position: absolute;
+  top: 50%;
+  left: -30%;
+  width: 55%;
+  height: 70%;
+  transform: translateY(-50%);
+  background: linear-gradient(
+    90deg,
+    rgba(216, 182, 106, 0) 0%,
+    rgba(216, 182, 106, 0.24) 50%,
+    rgba(216, 182, 106, 0) 100%
+  );
+  filter: blur(16px);
+  pointer-events: none;
+  opacity: 0;
+  will-change: transform, opacity;
+}
+
+.promise-line-two {
+  position: relative;
+  z-index: 1;
+  font-family: var(--font-tamil);
+  font-weight: 800;
+  font-size: clamp(1.28rem, 5.6vw, 1.58rem);
+  line-height: 1.65;
+  color: var(--color-white);
+  width: 100%;
+}
+
+.promise-highlight-word {
+  display: inline-block;
+  margin: 0 0.22em;
+  opacity: 0;
+  will-change: transform, opacity, color;
+}
+
+/* Scene 05: Closing Pillars */
+.promise-closing {
+  margin-top: clamp(6px, 1.4vh, 12px);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  font-family: var(--font-tamil);
+  font-weight: 600;
+  font-size: clamp(0.88rem, 3.8vw, 1.02rem);
+  line-height: 1.5;
+  color: rgba(255, 255, 255, 0.9);
+}
+
+.closing-word {
+  opacity: 0;
+  will-change: transform, opacity;
+}
+
+.closing-sep {
+  color: var(--color-gold);
+  opacity: 0;
+  will-change: transform, opacity;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .promise-gold-source,
+  .promise-light-rays,
+  .promise-particles,
+  .promise-eyebrow,
+  .promise-char,
+  .promise-gold-line,
+  .promise-word-group,
+  .promise-highlight-word,
+  .closing-word,
+  .closing-sep {
+    opacity: 1 !important;
+    transform: none !important;
+    filter: none !important;
+  }
+
+  .promise-highlight-word {
+    color: var(--color-gold) !important;
+  }
+}
